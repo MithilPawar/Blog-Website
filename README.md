@@ -33,6 +33,12 @@ A blog application built with React, Vite, Tailwind CSS, Redux Toolkit, and Appw
 
 Create a `.env` file in the project root and set:
 
+```bash
+cp .env.example .env
+```
+
+Then update values in `.env`:
+
 ```env
 VITE_APPWRITE_URL=https://cloud.appwrite.io/v1
 VITE_APPWRITE_PROJECT_ID=your_project_id
