@@ -5,8 +5,8 @@ import appwriteService from "../../appwrite/config";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-function PostForm() {
-  const { register, handleSubmit, width, setValue, control, getValues } =
+function PostForm({ post = null }) {
+  const { register, handleSubmit, watch, setValue, control, getValues } =
     useForm({
       defaultValues: {
         title: post?.title || "",
@@ -17,16 +17,16 @@ function PostForm() {
     });
 
   const navigate = useNavigate();
-  const userData = useSelector((state) => state.user.userData);
+  const userData = useSelector((state) => state.auth.userData);
 
   const submit = async (data) => {
     if (post) {
       const file = data.image[0]
-        ? appwriteService.fileUpload(data.image[0])
+        ? await appwriteService.fileUpload(data.image[0])
         : null;
 
       if (file) {
-        appwriteService.delteFile(post.featuredImage);
+        appwriteService.deleteFile(post.featuredImage);
       }
       const dbPost = await appwriteService.updatePost(post.$id, {
         ...data,
@@ -47,7 +47,7 @@ function PostForm() {
         });
 
         if (dbPost) {
-          navigate(`/post/${dbPost.id}`);
+          navigate(`/post/${dbPost.$id}`);
         }
       }
     }
@@ -77,8 +77,9 @@ function PostForm() {
   }, [watch, slugTransform, setValue]);
 
   return (
-    <form onSubmit={handleSubmit(submit)} className="flex flex-wrap">
-      <div className="w-2/3 px-2">
+    <form onSubmit={handleSubmit(submit)} className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
+      <div className="flex flex-wrap -mx-2">
+      <div className="w-full lg:w-2/3 px-2">
         <Input
           label="Title :"
           placeholder="Title"
@@ -103,7 +104,7 @@ function PostForm() {
           defaultValue={getValues("content")}
         />
       </div>
-      <div className="w-1/3 px-2">
+      <div className="w-full lg:w-1/3 px-2 mt-6 lg:mt-0">
         <Input
           label="Featured Image :"
           type="file"
@@ -133,6 +134,7 @@ function PostForm() {
         >
           {post ? "Update" : "Submit"}
         </Button>
+      </div>
       </div>
     </form>
   );

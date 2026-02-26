@@ -26,26 +26,26 @@ export default function Post() {
   const deletePost = () => {
     appwriteService.deletePost(post.$id).then((status) => {
       if (status) {
-        appwriteService.delteFile(post.featuredImage);
+        appwriteService.deleteFile(post.featuredImage);
         navigate("/");
       }
     });
   };
 
   return post ? (
-    <div className="py-8">
+    <div className="py-2">
       <Container>
-        <div className="w-full flex justify-center mb-4 relative border rounded-xl p-2">
+        <div className="w-full relative overflow-hidden rounded-xl border border-gray-200 bg-white p-3 mb-6">
           <img
             src={appwriteService.getFilePreview(post.featuredImage)}
             alt={post.title}
-            className="rounded-xl"
+            className="w-full max-h-[420px] object-cover rounded-lg"
           />
 
           {isAuthor && (
-            <div className="absolute right-6 top-6">
+            <div className="absolute right-5 top-5 flex gap-2">
               <Link to={`/edit-post/${post.$id}`}>
-                <Button bgColor="bg-green-500" className="mr-3">
+                <Button bgColor="bg-emerald-600">
                   Edit
                 </Button>
               </Link>
@@ -55,10 +55,12 @@ export default function Post() {
             </div>
           )}
         </div>
-        <div className="w-full mb-6">
-          <h1 className="text-2xl font-bold">{post.title}</h1>
+        <div className="w-full mb-4">
+          <h1 className="text-3xl font-bold text-gray-900">{post.title}</h1>
         </div>
-        <div className="browser-css">{parse(post.content)}</div>
+        <div className="rounded-xl border border-gray-200 bg-white p-6 leading-7 text-gray-800">
+          {parse(post.content)}
+        </div>
       </Container>
     </div>
   ) : null;

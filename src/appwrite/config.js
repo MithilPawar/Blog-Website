@@ -21,7 +21,7 @@ export class Service {
   // Sign up method
   async signUp(email, password) {
     try {
-      const user = await this.account.create('unique()', email, password);
+      const user = await this.account.create(ID.unique(), email, password);
       return user;
     } catch (error) {
       console.log("Appwrite Service :: signUp :: error", error);
@@ -32,7 +32,7 @@ export class Service {
   // Login method
   async login(email, password) {
     try {
-      const session = await this.account.createSession(email, password);
+      const session = await this.account.createEmailPasswordSession(email, password);
       return session;
     } catch (error) {
       console.log("Appwrite Service :: login :: error", error);

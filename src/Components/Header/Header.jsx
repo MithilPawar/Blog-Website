@@ -36,20 +36,20 @@ function Header() {
     },
   ];
   return (
-    <header className="py-3 shadow bg-gray-500">
+    <header className="sticky top-0 z-20 border-b border-gray-200 bg-white/95 backdrop-blur">
       <Container>
-        <nav className="flex">
-          <div className="mr-4">
+        <nav className="h-16 flex items-center gap-4">
+          <div className="mr-2 shrink-0">
             <Link to="/">
-              <Logo width="70px" />
+              <Logo width="120px" />
             </Link>
           </div>
-          <ul className="flex ml-auto">
+          <ul className="ml-auto flex items-center gap-1 sm:gap-2">
             {navItems.map((item) =>
               item.active ? (
                 <li key={item.name}>
                   <button
-                    className="inline-block px-6 py-2 duration-200 hover:bg-blue-100 rounded-full"
+                    className="inline-flex items-center rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-blue-600"
                     onClick={() => navigate(item.slug)}
                   >
                     {item.name}

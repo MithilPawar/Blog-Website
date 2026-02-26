@@ -20,13 +20,15 @@ function App() {
         }
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [dispatch]);
 
   return !loading ? (
-    <div className="min-h-screen flex flex-wrap content-between bg-gray-400">
-      <div className="w-full block">
+    <div className="min-h-screen bg-gray-100 text-gray-900">
+      <div className="w-full min-h-screen flex flex-col">
         <Header />
-        <main>Todo:{/* <Outlet /> */}</main>
+        <main className="flex-1 py-8">
+          <Outlet />
+        </main>
         <Footer />
       </div>
     </div>
